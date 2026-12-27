@@ -51,5 +51,13 @@ self.addEventListener('fetch',event=>{
   }
   if(event.request.method==='POST'&&scenePath.test(url.pathname)){
     event.respondWith(scene(event.request,url))
+    return
+  }
+  // This host serves the game under a repo path, but the code asks for a
+  // few assets with origin-rooted absolute paths (the swap's model, the
+  // spidey glbs). Re-root those under the scope — the same files the real
+  // deployment serves at the root.
+  if(event.request.method==='GET'&&!url.pathname.startsWith(scope.pathname)){
+    event.respondWith(fetch(new URL(url.pathname.slice(1),scope.href)))
   }
 })
