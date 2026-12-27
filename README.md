@@ -5,7 +5,18 @@ the game's own asset dump (mesh, skin, bind, **403 baked animations**) wired
 into the game behind `?rig=asm2` — no retargeting, no rig changes, shipped
 model as the failure path.
 
-**What this site shows**
+**Play the game**
+
+The root of this site IS the game, running on static hosting: a service
+worker (`sw.js`) answers the world's encrypted scene handshake locally
+(fresh ephemeral P-256 keypair per request, AES-GCM over the plaintext
+blocks — the same protocol the game's own worker implements), so the full
+Manhattan sandbox boots and plays. It boots with the TASM2 swap on
+(`?who=spider&rig=asm2`); drop the params for the shipped model. The
+game's leaderboard/multiplayer backend is not part of this preview, so
+those buttons are expected to fail — solo free-roam is fully playable.
+
+**What this site also shows**
 
 - Landing page: recorded in-game footage, verified stills, the full
   state→clip mapping table (every name checked against the catalog and
