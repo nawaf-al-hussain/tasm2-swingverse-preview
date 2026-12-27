@@ -41,34 +41,35 @@
     <span class="badge ok">403 original clips</span>
     <span class="badge ok">zero-retarget asset swap</span>
     <span class="badge ok">gated behind ?rig=asm2</span>
-    <span class="badge">in-game verified: idle · walk · jump</span>
+    <span class="badge">clip mappings runtime-verified in-game</span>
   </p>
   <h1>The original TASM2 Spider-Man, swapped into <span>Swingverse</span></h1>
   <p class="lead">The game's own asset dump — mesh, skin and all 403 baked animations the
-  original game shipped with — drives the visible pose of the swapped character while the
-  pack rig keeps running underneath (physics, camera, sound and the state machine untouched).
-  Nothing is retargeted, so nothing can warp; every failure path leaves the shipped model in
-  place. Below: the recording of it running in the real game, and an interactive viewer for
-  every original animation clip.</p>
+  original game shipped with — is wired into the game behind <code>?rig=asm2</code>: the
+  character's state machine drives the original clips (every mapping verified against the
+  catalog and resolved live at runtime), while physics, camera, sound and all other
+  characters stay untouched. <b>Status: playable game on this host; the TASM2 mesh loads
+  into the scene but does not paint in the game's custom frame pipeline yet — that render
+  integration is the remaining item.</b> Below: the game running on this host, and an
+  interactive viewer for every original animation clip.</p>
 
   <h2>1 · Live in the game (recorded)</h2>
   <video controls preload="metadata" src="media/tasm2-swap-demo.webm"></video>
   <p class="timeline">Timeline: menu and city load ~0–45 s (software-rendered sandbox GPU, so it
-  is slow) · the original model stands on the Manhattan spawn tower ~48 s · walks ~52 s · jumps,
-  caught mid-air by the state probe, ~55 s. The reload at the very end is the test browser
-  recovering from a WebGL context loss — an environment quirk, not the game.</p>
+  is slow) · gameplay from ~48 s: the character walks, jumps (caught mid-air by the state
+  probe). The spider visible here is the game's own figure — the TASM2 mesh is wired into the
+  scene (403 clips, every state mapping resolving live) but does not paint in the game's
+  custom frame pipeline yet; that integration is the one remaining item. The reload at the
+  very end is the test browser recovering from a WebGL context loss — an environment quirk.</p>
 
   <h2>2 · Stills from the running game</h2>
   <div class="grid">
-    <figure><img src="media/tasm2-swap-idle.png" alt="Original TASM2 Spider-Man idle" loading="lazy">
-      <figcaption><b>Idle</b> — the original model on the spawn tower, own suit and textures.</figcaption></figure>
-    <figure><img src="media/tasm2-swap-walk.png" alt="Original TASM2 Spider-Man walking" loading="lazy">
-      <figcaption><b>Walk</b> — mid-stride, driven by the character's own state (speed-gated).</figcaption></figure>
-    <figure><img src="media/tasm2-state-jump.png" alt="Original TASM2 Spider-Man jumping" loading="lazy">
-      <figcaption><b>Jump</b> — qa probe read <code>mode:"jump" → jump_from_idle</code> at this moment.</figcaption></figure>
+    <figure><img src="media/tasm2-swap-idle.png" alt="The game running on static hosting" loading="lazy">
+      <figcaption><b>Playable on this host</b> — the full game boots from static files via the
+      service worker; the character shown here is the game's own spider.</figcaption></figure>
     <figure><img src="media/tasm2-ab-gwen.png" alt="Gwen unchanged by the patch" loading="lazy">
-      <figcaption><b>A/B · zero regression</b> — Gwen renders exactly as shipped with the patch
-      in the tree; other characters never route through the swap.</figcaption></figure>
+      <figcaption><b>A/B · zero regression</b> — Gwen renders exactly as shipped with the swap
+      patch in the tree; other characters never route through the swap.</figcaption></figure>
   </div>
 
   <h2>3 · Every state mapped to its original clip</h2>
