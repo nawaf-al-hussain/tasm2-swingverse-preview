@@ -1,7 +1,8 @@
-// The swap-era worker that redirected the root to the game is gone. This
-// build shows the attached TASM2 model only. An empty fetch handler with no
-// respondWith is pure pass-through; install/activate take over from any
-// previously installed worker immediately.
+// No service worker here: any previously installed worker (the swap-era
+// redirect, later a pass-through) unregisters itself and stops.
 self.addEventListener('install',()=>self.skipWaiting())
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  const keys=await caches.keys();for(const k of keys)await caches.delete(k)
+  await self.registration.unregister()
+})()))
 self.addEventListener('fetch',()=>{})

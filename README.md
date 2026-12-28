@@ -1,6 +1,8 @@
 # tasm2-swingverse-preview
 
-A viewer for the attached model only: the TASM2 playable Spider-Man game rip
-(`spiderman-animations.gltf`, 403 clips) with orbit controls and a searchable
-animation picker. The previous game build is archived under `/game/`
-(not linked from the viewer).
+The Swingverse game with the attached TASM2 Spider-Man as its Spider-Man:
+the model rebuilt on the game's own rig (scripts/spider-native.mjs, from the
+attached game rip) and thirteen of his own animations swapped in per game
+state — idle, walk, run, both launches, the airborne hold, the dive, the
+swing and grapple rides, the wall run, the skid, the perch crouch, the
+landing. A plain viewer for the raw attached model sits at /model/.
