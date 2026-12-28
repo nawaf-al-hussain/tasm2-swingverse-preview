@@ -46,7 +46,7 @@ self.addEventListener('fetch',event=>{
   const scope=new URL(self.registration.scope)
   if(event.request.mode==='navigate'&&url.pathname===scope.pathname&&
      !url.searchParams.has('rig')){
-    event.respondWith(Response.redirect(scope.href+'?who=spider&rig=asm2&spiderprobe=1',302))
+    event.respondWith(Response.redirect(scope.href+'?who=spider&mode=classic&rig=asm2&spiderprobe=1',302))
     return
   }
   if(event.request.method==='POST'&&scenePath.test(url.pathname)){

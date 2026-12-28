@@ -77,41 +77,6 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Content-Security-Policy: frame-ancestors 'none'
   X-Frame-Options: DENY
-/assets/asm2/spiderman-animations.gltf
-  Content-Type: model/gltf-binary
-  Cache-Control: no-cache
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: frame-ancestors 'none'
-  X-Frame-Options: DENY
-/assets/asm2/spiderman-animations.bin
-  Content-Type: model/gltf-binary
-  Cache-Control: no-cache
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: frame-ancestors 'none'
-  X-Frame-Options: DENY
-/assets/asm2/spiderman_d.png
-  Content-Type: image/png
-  Cache-Control: no-cache
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: frame-ancestors 'none'
-  X-Frame-Options: DENY
-/assets/asm2/spiderman_n.png
-  Content-Type: image/png
-  Cache-Control: no-cache
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: frame-ancestors 'none'
-  X-Frame-Options: DENY
-/assets/asm2/spiderman_s.png
-  Content-Type: image/png
-  Cache-Control: no-cache
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: frame-ancestors 'none'
-  X-Frame-Options: DENY
 /favicon.ico
   Content-Type: image/x-icon
   Cache-Control: public,max-age=86400
