@@ -1,0 +1,27 @@
+name: deploy pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage site (working tree without .git)
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          rsync -a --exclude=.git --exclude=.github ./ "$RUNNER_TEMP/site/"
+          mkdir -p _site
+          cp -a "$RUNNER_TEMP/site/." _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
